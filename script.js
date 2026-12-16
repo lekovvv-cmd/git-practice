@@ -9,3 +9,8 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   result.textContent = "Поля заполнены верно.";
 });
+
+const password = form.querySelector('input[type="password"]');
+password.addEventListener("input", () => {
+  password.setCustomValidity(passwordError(password.value));
+});
